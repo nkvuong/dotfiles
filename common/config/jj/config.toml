@@ -1,0 +1,13 @@
+# Generic Jujutsu preferences (machine/overlay emails live in ~/.config/jj/conf.d/)
+[user]
+name = "Vuong Nguyen"
+
+[ui]
+paginate = "auto"
+pager = "delta"
+diff-formatter = ":git"
+
+[aliases]
+st = ["status"]
+l = ["log", "-n", "15"]
+ll = ["log", "-r", "all()"]

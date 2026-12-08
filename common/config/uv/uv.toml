@@ -1,0 +1,3 @@
+# Generic uv preferences (https://docs.astral.sh/uv/reference/settings/)
+compile-bytecode = true
+python-preference = "managed"

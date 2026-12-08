@@ -1,0 +1,5 @@
+# Thin modular Zsh loader — sources conf.d drop-ins in lexicographic order.
+for _zsh_conf in "${XDG_CONFIG_HOME:-$HOME/.config}"/zsh/conf.d/*.zsh(N); do
+  [[ -r "$_zsh_conf" ]] && source "$_zsh_conf"
+done
+unset _zsh_conf

@@ -1,0 +1,25 @@
+[user]
+	name = Vuong Nguyen
+	useConfigOnly = true
+
+[core]
+	excludesfile = ~/.gitignore_global
+
+[init]
+	defaultBranch = main
+
+[pull]
+	ff = only
+
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+[include]
+	path = ~/.config/git/corp.gitconfig
+[include]
+	path = ~/.config/git/local.gitconfig

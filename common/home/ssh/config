@@ -1,0 +1,7 @@
+# Include machine-local and overlay host definitions first so their Host blocks
+# take precedence over the wildcard defaults below.
+Include ~/.ssh/config.d/*.conf
+
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 3

@@ -1,0 +1,42 @@
+# Local secrets, keys, and credentials
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+secrets/
+*.secret
+*.secrets
+credentials.*
+*.credentials
+application_default_credentials.json
+*.token
+*.tokens
+
+# Machine-local & external overlay exclusions
+*.local
+*.local.*
+local/
+.envrc
+.direnv/
+corp/
+*.corp.*
+private/
+*.private.*
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
