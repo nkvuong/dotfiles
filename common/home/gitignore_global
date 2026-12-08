@@ -1,0 +1,10 @@
+# Per-folder direnv config/cache
+.envrc
+.direnv/
+
+# OS artifacts
+.DS_Store
+
+# Machine-local overrides
+*.local.zsh
+*.local.gitconfig

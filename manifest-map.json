@@ -1,0 +1,36 @@
+{
+  "source_id": "personal",
+  "trees": [
+    {
+      "src": "common/home",
+      "dst": "~",
+      "dot_prefix": true,
+      "exclude": [
+        "ssh/**"
+      ],
+      "mode": "0644"
+    },
+    {
+      "src": "common/config",
+      "dst": "~/.config",
+      "exclude": [
+        "vscode/**"
+      ],
+      "mode": "0644"
+    }
+  ],
+  "files": [
+    {
+      "src": "common/home/ssh/config",
+      "dst": "~/.ssh/config",
+      "mode": "0600",
+      "dir_mode": "0700"
+    },
+    {
+      "src": "common/config/vscode/settings.json",
+      "dst_linux": "~/.config/Code/User/settings.json",
+      "dst_darwin": "~/Library/Application Support/Code/User/settings.json",
+      "mode": "0644"
+    }
+  ]
+}
