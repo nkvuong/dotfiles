@@ -1,0 +1,39 @@
+# Ghostty configuration (synced to ~/.config/ghostty/config.ghostty)
+
+# --- Theme ---
+theme = Catppuccin Macchiato
+
+# --- Typography ---
+# Alternative without programming ligatures: "JetBrainsMonoNL Nerd Font Mono"
+font-family = "JetBrainsMono Nerd Font Mono"
+font-size = 14
+font-thicken = true
+
+# --- Appearance & macOS Window ---
+# Changing background-opacity requires restarting Ghostty on macOS.
+background-opacity = 0.92
+background-blur = true
+macos-titlebar-style = tabs
+macos-option-as-alt = true
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+window-save-state = always
+
+# --- Splits, Scrollback & Ergonomics ---
+scrollback-limit-bytes = 100000000
+copy-on-select = clipboard
+mouse-hide-while-typing = true
+unfocused-split-opacity = 0.8
+split-preserve-zoom = navigation
+shell-integration-features = cursor,title,path,ssh-env
+
+# --- Quick Terminal ---
+quick-terminal-position = top
+quick-terminal-size = 45%
+quick-terminal-screen = mouse
+quick-terminal-autohide = true
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
+# --- Machine-local untracked overrides ---
+config-file = ?config.local.ghostty
