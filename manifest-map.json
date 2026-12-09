@@ -17,6 +17,12 @@
         "vscode/**"
       ],
       "mode": "0644"
+    },
+    {
+      "src": "darwin/config",
+      "dst": "~/.config",
+      "os": "darwin",
+      "mode": "0644"
     }
   ],
   "files": [

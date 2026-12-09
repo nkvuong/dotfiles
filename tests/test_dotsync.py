@@ -482,6 +482,13 @@ class DotSyncTestCase(unittest.TestCase):
             self.assertEqual(stat.S_IMODE((iso_home / ".ssh/config").lstat().st_mode), 0o600)
             self.assertEqual(stat.S_IMODE((iso_home / ".ssh").lstat().st_mode), 0o700)
             self.assertTrue((iso_home / expected_vscode).is_file())
+            self.assertTrue((iso_home / ".config/herdr/config.toml").is_file())
+            if os_name == "darwin":
+                self.assertTrue((iso_home / ".config/herdr/ghostty.config").is_file())
+                self.assertTrue((iso_home / ".config/zsh/conf.d/80-herdr.zsh").is_file())
+            else:
+                self.assertFalse((iso_home / ".config/herdr/ghostty.config").exists())
+                self.assertFalse((iso_home / ".config/zsh/conf.d/80-herdr.zsh").exists())
             self.assertTrue((iso_home / ".local/state/dotfiles/manifest-personal.json").is_file())
 
 
