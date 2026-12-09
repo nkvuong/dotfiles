@@ -1,7 +1,7 @@
 # Herdr GUI Launcher (Local or Remote SSH via native herdr --remote)
 h() {
   if [ -n "${1:-}" ]; then
-    open -na Ghostty.app --args --config-file="$HOME/.config/herdr/ghostty.config" -e "herdr --remote $1"
+    open -na Ghostty.app --args --config-file="$HOME/.config/herdr/ghostty.config" -e /bin/sh -c 'exec "$HOME/.local/bin/herdr" --remote "$1"' _ "$1"
   else
     open -na Ghostty.app --args --config-file="$HOME/.config/herdr/ghostty.config"
   fi
