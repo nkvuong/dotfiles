@@ -17,23 +17,27 @@ if (( $+commands[fzf] )); then
   : "${FZF_DEFAULT_OPTS:=--height=40% --layout=reverse --border}"
   export FZF_DEFAULT_OPTS
 
-  if (( $+commands[fd] )); then
-    : "${FZF_DEFAULT_COMMAND:=fd --type f --hidden --follow --exclude .git}"
+  _fd_bin="${commands[fd]:-${commands[fdfind]:-}}"
+  if [[ -n "$_fd_bin" ]]; then
+    : "${FZF_DEFAULT_COMMAND:=${_fd_bin} --type f --hidden --follow --exclude .git}"
     : "${FZF_CTRL_T_COMMAND:=$FZF_DEFAULT_COMMAND}"
-    : "${FZF_ALT_C_COMMAND:=fd --type d --hidden --follow --exclude .git}"
+    : "${FZF_ALT_C_COMMAND:=${_fd_bin} --type d --hidden --follow --exclude .git}"
     export FZF_DEFAULT_COMMAND FZF_CTRL_T_COMMAND FZF_ALT_C_COMMAND
 
     _fzf_compgen_path() {
-      command fd --hidden --follow --exclude .git . "$1" 2>/dev/null
+      local fd_bin="${commands[fd]:-${commands[fdfind]:-}}"
+      [[ -n "$fd_bin" ]] && command "$fd_bin" --hidden --follow --exclude .git . "$1" 2>/dev/null
     }
     _fzf_compgen_dir() {
-      command fd --type d --hidden --follow --exclude .git . "$1" 2>/dev/null
+      local fd_bin="${commands[fd]:-${commands[fdfind]:-}}"
+      [[ -n "$fd_bin" ]] && command "$fd_bin" --type d --hidden --follow --exclude .git . "$1" 2>/dev/null
     }
   elif (( $+commands[rg] )); then
     : "${FZF_DEFAULT_COMMAND:=rg --files --hidden --glob '!.git/*'}"
     : "${FZF_CTRL_T_COMMAND:=$FZF_DEFAULT_COMMAND}"
     export FZF_DEFAULT_COMMAND FZF_CTRL_T_COMMAND
   fi
+  unset _fd_bin
 
   _zsh_cache_init fzf fzf --zsh
 fi
