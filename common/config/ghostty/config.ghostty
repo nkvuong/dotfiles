@@ -35,5 +35,8 @@ quick-terminal-screen = mouse
 quick-terminal-autohide = true
 keybind = global:ctrl+grave_accent=toggle_quick_terminal
 
+# --- Optional Herdr key table (macOS) ---
+config-file = ?../herdr/ghostty.config
+
 # --- Machine-local untracked overrides ---
 config-file = ?config.local.ghostty
